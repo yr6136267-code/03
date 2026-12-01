@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Light / Dark Mode Toggle</title>
+
     <style>
         :root {
             --bg: #ffffff;
@@ -25,12 +26,20 @@
             padding: 0.5rem 1rem;
             cursor: pointer;
         }
+        #message {
+            font-size: 2rem;
+            margin: 2rem 1rem;
+            opacity: 0; 
+        }
+
     </style>
 </head>
 <body>
     <button id="button1" type="button" aria-pressed="false">Click Me to change theme</button>
+    <p id="message"></p>
     <script>
         const btn = document.querySelector("#button1");
+        const message = document.querySelector("#message");
         const body = document.body;
         let currMode = "light";
 
@@ -40,6 +49,17 @@
             body.classList.toggle("dark", isLight);
             btn.setAttribute("aria-pressed", String(isLight));
             btn.textContent = isLight ? "Switch to Light" : "Switch to Dark";
+    message.textContent = isLight ? "🌙 Dark mode on" : "☀️ Light mode on";
+
+    message.animate(
+        [
+            { opacity: 0, transform: "translateY(20px) scale(0.8)" },
+            { opacity: 1, transform: "translateY(0) scale(1)", offset: 0.3 },
+            { opacity: 1, transform: "translateY(0) scale(1)", offset: 0.7 },
+            { opacity: 0, transform: "translateY(-20px) scale(0.8)" }
+        ],
+        { duration: 2000, easing: "ease-out" }
+    );
         });
     </script>
 </body>
