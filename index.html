@@ -372,23 +372,39 @@
 // }
 // console.log(lcm(12,18));
 
-Q18. Check if a string is a palindrome
-function isPalindrome(str){
-  let s1=str.toLowerCase();
-  let s2="";
-  for (let i=0;i<s1.length;i++){
-    s2=s1[i]+s2;
-  }
-  if (s1==s2){
-    return true;
-  }
-  else{
-    return false;
-  }
-} 
-console.log(isPalindrome("Racecar"))
- 
+// Q18. Check if a string is a palindrome
+// function isPalindrome(str){
+//   let s1=str.toLowerCase();
+//   let s2="";
+//   for (let i=0;i<s1.length;i++){
+//     s2=s1[i]+s2;
+//   }
+//   if (s1==s2){
+//     return true;
+//   }
+//   else{
+//     return false;
+//   }
+// } 
+// console.log(isPalindrome("Racecar"))
 
+// Higher order functions
+function add(a, b) {
+return a + b;
+}
+function multiply(a, b) {
+return a * b;
+}
+function subtract(a, b) {
+return a - b;
+}
+function calculate(a, b, operation) {
+console.log("inside operation function");
+return operation(a, b);
+}
+console.log(calculate(4, 5, add));
+console.log(calculate(4, 5, multiply));
+console.log(calculate(4, 5, subtract));
     </script>
     
 </body>
