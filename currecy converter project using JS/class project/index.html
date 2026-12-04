@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Hello</h1>
+    <div id="container"></div>
+    <script>
+        const url = "https://dummyjson.com/products?select=title,price&limit=10&skip=25";
+        async function getData(){
+            try{
+                let response = await fetch(url);
+            console.log(response);
+            let data = await response.json();
+            console.log(data);
+            renderUI(data);
+
+            }
+            catch{
+                alert("Error in fetching data");
+            }
+            
+        }
+        getData();
+        function renderUI(data){
+           for (let i=0;i<data.products.length;i++){
+            let h3 = document.createElement("h3");
+            h3.className = "card";
+            h3.innerHTML += data.products[i].title;
+            h3.innerHTML += ": $" + data.products[i].price;
+            document.getElementById("container").appendChild(h3);
+           }
+        }
+    </script>
+
+</body>
+</html>
