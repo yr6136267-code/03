@@ -6,20 +6,17 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Stopwatch</h1>
-    <input onkeyup="show(event)">
+    <h1>Call Back hell</h1>
     <script>
-        function show(p){
-            let x=p.target.value;
-            if (x=="h") {
-                p.target.value="hinton";}
-                else if (x=="b") {
-                    p.target.value="bengio";}
-                    else if (x=="l") {
-                        p.target.value="lecun";}
-                    else if (x=="o") {
-                        p.target.value="other";}
-        }
+        setTimeout(function () {
+            console.log("Woke up");
+            setTimeout(function () {
+                console.log("Brushed teeth");
+                setTimeout(function () {
+                    console.log("Had breakfast");
+                }, 1000);
+            }, 1000);
+        }, 1000);
                        
     </script>
 </body>
