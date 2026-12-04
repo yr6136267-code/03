@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+<body>
+    <form onsubmit="submitForm()">
+<input name="username" id="username" placeholder="Name">
+<input name="email" id="email" placeholder="Email">
+<input name="password" id="password" type="password"
+placeholder="Password">
+<button>Sign up</button>
+</form>
+<p id="message"></p>
+<script>
+    function submitForm(){
+        event.preventDefault();
+        let username = document.getElementById("username").value;
+        let email = document.getElementById("email").value;
+        let password = document.getElementById("password").value;
+        let message = document.getElementById("message");
+        if(username && email && password){
+            message.innerHTML = "Form submitted successfully";
+            message.style.color = "green";
+        }
+        else{
+            message.innerHTML = "Please fill all the fields";
+            message.style.color = "red";
+        }
+    }
+</script>
+    
+</body>
+</html>
